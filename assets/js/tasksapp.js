@@ -1,8 +1,23 @@
+
+import {
+    db,
+    collection,
+    addDoc,
+    getDocs,
+    doc,
+    updateDoc,
+    deleteDoc,
+    query,
+    where,
+    getUser
+} from "./firebase.js";
+
+
 document.addEventListener("DOMContentLoaded", () => {
 
     const tasksapp = {
-
-        apiBaseUrl: "http://127.0.0.1:5000",
+        user: null,
+        //apiBaseUrl: "http://127.0.0.1:5000",
         currentWeekOffset: 0,
         tasks: {},
         modifyingTask: null,
@@ -39,35 +54,55 @@ document.addEventListener("DOMContentLoaded", () => {
             this.modifyTaskBtn.addEventListener("click", () => this.modifyTask());
             this.modifyCancelBtn.addEventListener("click", () => this.hideModifyOverlay());
 
-            this.renderWeek();
+            this.startApp();
 
+        },
+
+        async startApp() {
+            try {
+                this.user = await getUser();
+                await this.renderWeek();
+            } catch (error) {
+                console.error("Error signing in:", error);
+                alert("Unable to connect to your account. Please refresh and try again.");
+            }
         },
 
         // fetch tasks
+
+
         async fetchTasks(startDate, endDate) {
             try {
-                const response = await fetch(`${this.apiBaseUrl}/api/tasks?start=${startDate}&end=${endDate}`);
-                if (!response.ok) {
-                    throw new Error("Failed to fetch tasks :(");
-                }
-                const data = await response.json();
-                console.log(data);
+                const tasksQuery = query(
+                    collection(db, "users", this.user.uid, "tasks"),
+                    where("due_date", ">=", startDate),
+                    where("due_date", "<=", endDate)
+                );
 
-                // update state with tasks
-                this.tasks = data.reduce((acc, task) => {
-                    acc[task.due_date] = acc[task.due_date] || [];
-                    acc[task.due_date].push(task);
-                    return acc;
-                }, {});
-            }
-            catch (error) {
-                console.error("Error fetching tasks :(( : ", error);
+                const querySnapshot = await getDocs(tasksQuery);
+
+                this.tasks = {};
+
+                querySnapshot.forEach((document) => {
+                    const task = {
+                        ...document.data(),
+                        id: document.id
+                    };
+
+                    this.tasks[task.due_date] = this.tasks[task.due_date] || [];
+                    this.tasks[task.due_date].push(task);
+                });
+
+            } catch (error) {
+                console.error("Error fetching tasks:", error);
             }
         },
 
+
+
         // rendering the selected week
         async renderWeek() {
-
+            if (!this.user) return;
             const today = new Date();
             const startOfWeek = this.getStartOfWeek(today, this.currentWeekOffset);
             const endOfWeek = new Date(startOfWeek);
@@ -153,32 +188,27 @@ document.addEventListener("DOMContentLoaded", () => {
             this.renderWeek();
         },
 
-        // make sure to add priority later
+        // adds task
         async addTask() {
             if (!this.addDescription.value.trim() || !this.addCategory.value.trim()) {
                 return;
             }
 
             try {
-                const response = await fetch(`${this.apiBaseUrl}/api/tasks`, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        due_date: this.newTaskDate,
-                        descr: this.addDescription.value.trim(),
-                        category: this.addCategory.value.trim(),
-                    })
+                await addDoc(collection(db, "users", this.user.uid, "tasks"), {
+                    due_date: this.newTaskDate,
+                    descr: this.addDescription.value.trim(),
+                    category: this.addCategory.value.trim()
                 });
 
-                if (!response.ok) {
-                    throw new Error("Failed to add task :(");
-                }
                 this.hideAddOverlay();
-                this.renderWeek();
+                await this.renderWeek();
+
             } catch (error) {
-                console.error("Error adding task: ", error);
+                console.error("Error adding task:", error);
             }
         },
+
 
         hideAddOverlay() {
             this.addOverlay.style.display = "none";
@@ -189,14 +219,16 @@ document.addEventListener("DOMContentLoaded", () => {
         // removes a task
         async removeTask(date, taskId) {
             try {
-                const response = await fetch(`${this.apiBaseUrl}/api/tasks/${taskId}`, {
-                    method: "DELETE"
-                });
-                this.renderWeek();
+                await deleteDoc(
+                    doc(db, "users", this.user.uid, "tasks", taskId)
+                );
+                await this.renderWeek();
             } catch (error) {
                 console.error("Error deleting task:", error);
             }
         },
+
+
 
         // shows the modifying overlay
         showModifyOverlay(date, taskId) {
@@ -214,34 +246,28 @@ document.addEventListener("DOMContentLoaded", () => {
             this.modifyingDate = null;
         },
 
+        
         async modifyTask() {
-
             if (!this.modifyDescription.value.trim() || !this.modifyCategory.value.trim()) {
                 return;
             }
 
             try {
-                const response = await fetch(`${this.apiBaseUrl}/api/tasks/${this.modifyingTask.id}`, {
-                    method: "PUT",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        due_date: this.modifyingTask.due_date,
-                        descr: this.modifyDescription.value.trim(),
-                        category: this.modifyCategory.value.trim(),
-                    })
+                await updateDoc(doc(db, "users", this.user.uid, "tasks", this.modifyingTask.id),
+                {
+                    due_date: this.modifyingTask.due_date,
+                    descr: this.modifyDescription.value.trim(),
+                    category: this.modifyCategory.value.trim()
                 });
 
-                if (!response.ok) {
-                    throw new Error("Failed to modify task :(");
-                }
                 this.hideModifyOverlay();
-                this.renderWeek();
+                await this.renderWeek();
+
             } catch (error) {
-                console.error("Error modifying task: ", error);
+                console.error("Error modifying task:", error);
             }
-
-
         },
+
 
         // gets a date in the dateString format (yyyy-mm-dd)
         getDateString(date) {

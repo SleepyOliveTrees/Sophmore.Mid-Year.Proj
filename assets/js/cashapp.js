@@ -1,4 +1,17 @@
-document.addEventListener("DOMContentLoaded", () => {
+
+import {
+  db,
+  collection,
+  addDoc,
+  getDocs,
+  doc,
+  deleteDoc,
+  query,
+  orderBy,
+  getUser
+} from "./firebase.js";
+
+document.addEventListener("DOMContentLoaded", async () => {
   const totalAmountEl = document.getElementById("total-amount");
   const descriptionEl = document.getElementById("description");
   const amountEl = document.getElementById("amount");
@@ -8,94 +21,140 @@ document.addEventListener("DOMContentLoaded", () => {
   const expenseTableBody = document.getElementById("expense-table-body");
 
   let totalAmount = 0;
+  let user;
+  let expensesCollection;
 
+  addButton.disabled = true;
+  clearButton.disabled = true;
 
-  const updateTotal = () => {
+  try {
+    user = await getUser();
+    expensesCollection = collection(db, "users", user.uid, "expenses");
+
+    await loadExpenses();
+
+    addButton.disabled = false;
+    clearButton.disabled = false;
+  } catch (error) {
+    console.error("Error connecting to Firebase:", error);
+    alert("Unable to connect to your account. Please refresh and try again.");
+    return;
+  }
+
+  function updateTotal() {
     totalAmountEl.textContent = totalAmount.toFixed(2);
-    saveData()
-  };
+  }
 
-  const addExpense = () => {
+  function renderExpense(expense, id) {
+    const row = document.createElement("tr");
+
+    const descriptionCell = document.createElement("td");
+    descriptionCell.textContent = expense.description;
+
+    const amountCell = document.createElement("td");
+    amountCell.textContent = `$${Number(expense.amount).toFixed(2)}`;
+
+    const dateCell = document.createElement("td");
+    dateCell.textContent = expense.date;
+
+    const actionCell = document.createElement("td");
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete";
+    deleteButton.className = "delete-button";
+
+    deleteButton.addEventListener("click", async () => {
+      deleteButton.disabled = true;
+
+      try {
+        await deleteDoc(doc(db, "users", user.uid, "expenses", id));
+        await loadExpenses();
+      } catch (error) {
+        console.error("Error deleting expense:", error);
+        alert("Could not delete this expense. Please try again.");
+        deleteButton.disabled = false;
+      }
+    });
+
+    actionCell.appendChild(deleteButton);
+    row.append(descriptionCell, amountCell, dateCell, actionCell);
+    expenseTableBody.appendChild(row);
+  }
+
+  async function loadExpenses() {
+    const expensesQuery = query(expensesCollection, orderBy("date", "desc"));
+    const snapshot = await getDocs(expensesQuery);
+
+    expenseTableBody.innerHTML = "";
+    totalAmount = 0;
+
+    snapshot.forEach((expenseDoc) => {
+      const expense = expenseDoc.data();
+      totalAmount += Number(expense.amount);
+      renderExpense(expense, expenseDoc.id);
+    });
+
+    updateTotal();
+  }
+
+  async function addExpense() {
     const description = descriptionEl.value.trim();
-    const amount = parseFloat(amountEl.value);
+    const amount = Number(amountEl.value);
     const date = dateEl.value;
 
-    if (!description || isNaN(amount) || !date) {
-      alert("Please fill out all fields!");
+    if (!description || amountEl.value.trim() === "" ||
+        !Number.isFinite(amount) || !date) {
+      alert("Please fill out all fields with a valid amount!");
       return;
     }
 
-    totalAmount += amount;
+    addButton.disabled = true;
 
+    try {
+      await addDoc(expensesCollection, {
+        description,
+        amount,
+        date,
+        createdAt: new Date().toISOString()
+      });
 
-    const row = document.createElement("tr");
-    row.innerHTML = `
-        <td>${description}</td>
-        <td>$${amount.toFixed(2)}</td>
-        <td>${date}</td>
-        <td><button class="delete-button">Delete</button></td>
-      `;
+      descriptionEl.value = "";
+      amountEl.value = "";
+      dateEl.value = "";
 
+      await loadExpenses();
+    } catch (error) {
+      console.error("Error adding expense:", error);
+      alert("Could not save your expense. Please try again.");
+    } finally {
+      addButton.disabled = false;
+    }
+  }
 
-    const deleteButton = row.querySelector(".delete-button");
-    deleteButton.addEventListener("click", () => {
-      totalAmount -= amount;
-      row.remove();
-      updateTotal();
-      saveData();
-    });
+  async function clearAll() {
+    if (!confirm("Are you sure you want to clear all of your transactions?")) {
+      return;
+    }
 
-    expenseTableBody.appendChild(row);
+    clearButton.disabled = true;
 
+    try {
+      const snapshot = await getDocs(expensesCollection);
 
-    descriptionEl.value = "";
-    amountEl.value = "";
-    dateEl.value = "";
+      await Promise.all(
+        snapshot.docs.map((expenseDoc) =>
+          deleteDoc(doc(db, "users", user.uid, "expenses", expenseDoc.id))
+        )
+      );
 
-    updateTotal();
-  };
-
-  const clearAll = () => {
-    if (confirm("Are you sure you want to clear all of your trasactions?"))
-      expenseTableBody.innerHTML = "";
-    totalAmount = 0;
-    updateTotal();
-    saveData()
-  };
+      await loadExpenses();
+    } catch (error) {
+      console.error("Error clearing expenses:", error);
+      alert("Could not clear all expenses. Please try again.");
+    } finally {
+      clearButton.disabled = false;
+    }
+  }
 
   addButton.addEventListener("click", addExpense);
   clearButton.addEventListener("click", clearAll);
-
-
-  // this function saves the data by adding the current info inside local storage
-  function saveData() {
-    const data = {
-      totalAmount: totalAmount,
-      expenses: expenseTableBody.innerHTML
-    };
-    localStorage.setItem("data", JSON.stringify(data));
-  };
-  // shows the stored data 
-  function showItem() {
-    const savedData = localStorage.getItem("data");
-    if (savedData) {
-      const { totalAmount: savedTotal, expenses } = JSON.parse(savedData);
-      totalAmount = savedTotal;
-      expenseTableBody.innerHTML = expenses;
-      totalAmountEl.textContent = totalAmount.toFixed(2);
-
-      // Reattach delete button functionality
-      expenseTableBody.querySelectorAll(".delete-button").forEach((button) => {
-        const row = button.parentElement.parentElement;
-        const amount = parseFloat(row.children[1].textContent.slice(1));
-        button.addEventListener("click", () => {
-          totalAmount -= amount;
-          row.remove();
-          updateTotal();
-          saveData();
-        });
-      });
-    }
-  }
-  showItem();
 });

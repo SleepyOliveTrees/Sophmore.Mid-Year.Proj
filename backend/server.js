@@ -1,5 +1,6 @@
 require("dotenv").config();
-
+console.log("DB_HOST loaded:", process.env.DB_HOST);
+console.log("DB_USER loaded:", process.env.DB_USER);
 
 const db = require("./config/db");
 const express = require("express");

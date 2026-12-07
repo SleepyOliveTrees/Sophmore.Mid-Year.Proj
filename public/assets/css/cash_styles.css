@@ -1,0 +1,173 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Popins', sans-serif;
+}
+
+/* Navbar */
+header.cash {
+    position: fixed;
+    background: #91AF44;
+    top: 0;
+    left: 0;
+    width: 100%;
+    /* height: 60px; */
+    /* padding: 10px 50px; */
+    padding: 20px 100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 99;
+    /* line-height: 60px; */
+}
+.logo{
+    font-size: 2em;
+    color: rgb(51, 64, 37);
+    margin: 0;
+    user-select: none;
+    cursor: pointer;
+}
+.logo a {
+    color: inherit;
+    text-decoration: none;
+}
+.navbar a{
+    position: relative;
+    font-size: 1.1em;
+    color: rgb(51, 64, 37);
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 20px;
+}
+.navbar a::after{
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 3px;
+    background: rgb(51, 64, 37);
+    border-radius: 5px;
+    transform-origin: right;
+    transform: scaleX(0);
+    transition: transform .5s;
+}
+.navbar a:hover::after{
+    transform-origin: left;
+    transform: scaleX(1);
+}
+.navbar .btnLogin-popup{
+    display: inline-flex;
+    justify-content: center;
+    width: 130px;
+    height: 50px;
+    background: transparent;
+    border: 2px solid rgb(51, 64, 37); 
+    outline: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.1em;
+    color: rgb(51, 64, 37);
+    font-weight: 500;
+    margin-left: 40px;
+    transition: ease all 0.5s;
+}
+.navbar .btnLogin-popup:hover{
+    background-color: rgb(125, 147, 101);
+    color: black;
+}
+/* CashFlower */
+body {
+    font-family: Arial, sans-serif;
+    margin: 100px;
+    padding: 0;
+    width: 100;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #243010, #87A330);
+    /* #4e7c19; */
+}
+.total-container {
+    margin-bottom: 50px;
+    text-align: center;
+    margin: 20px 0;
+    font-size: 1.5em;
+    color: #eafcdc;
+}
+.table-container {
+    max-width: 900px;
+    margin: 0 auto;
+    max-height: 400px; 
+    overflow-y: scroll;
+    scrollbar-color: #718936 #47591B;
+    border: 1px solid #718936; 
+    background-color: #CAD593;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed; 
+}
+thead th {
+    position: sticky; 
+    top: 0;
+    background-color: #718936; 
+    border: 1px solid #6d813a;
+    padding: 10px;
+    color: #f2ffde; 
+}
+tbody td {
+    border: 1px solid #718936;
+    padding: 10px;
+    text-align: center;
+    word-wrap: break-word; 
+    vertical-align: middle;
+} 
+tbody tr:nth-child(even) {
+    background-color: #8fa85b;
+}
+.form-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px auto;
+    max-width: 800px;
+}
+input, button {
+    margin-top: 50px;
+    padding: 10px;
+    font-size: 1em;
+    border: 1px solid #718936;
+    border-radius: 5px;
+}
+input {
+    background-color: #CAD593;
+}  
+input::placeholder{
+    color: #3c4b11;
+}
+input:focus {
+    outline: 2px solid #718936;
+    background-color: #afb881; 
+}
+button {
+    background-color: #546528; 
+    color: rgb(235, 251, 208);
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+}
+button:hover {
+    background-color: #758848; 
+    transition: background-color 0.5s ease;
+}
+.delete-button {
+    padding: 5px 10px;
+    font-size: 0.9em;
+    display: inline-block;
+    margin: 0 auto;
+}
+.delete-button:hover {
+    background-color: #e60000;
+    transition: background-color 0.3s ease;
+}

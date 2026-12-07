@@ -1,0 +1,907 @@
+/* index */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Popins', sans-serif;
+}
+
+body.index{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-image: url('https://static.vecteezy.com/system/resources/previews/023/005/558/non_2x/beautiful-fantasy-forest-landscape-with-river-and-trees-3d-render-ai-generated-free-photo.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+header.index{
+    position: fixed;
+    background: #C9E791;
+    top: 0;
+    left: 0;    
+    width: 100%;
+    padding: 20px 100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 99;
+}
+
+.logo{
+    font-size: 2em;
+    color: rgb(51, 64, 37);
+    user-select: none;
+    cursor: pointer;
+}
+.logo a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.navbar a{
+    position: relative;
+    font-size: 1.1em;
+    color: rgb(51, 64, 37);
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 40px;
+}
+
+.navbar a::after{
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 3px;
+    background: rgb(51, 64, 37);
+    border-radius: 5px;
+    transform-origin: right;
+    transform: scaleX(0);
+    transition: transform .5s;
+}
+
+.navbar a:hover::after{
+    transform-origin: left;
+    transform: scaleX(1);
+}
+
+.navbar .btnLogin-popup{
+    display: inline-flex;
+    justify-content: center;
+    width: 130px;
+    height: 50px;
+    background: transparent;
+    border: 2px solid rgb(51, 64, 37); 
+    outline: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.1em;
+    color: rgb(51, 64, 37);
+    font-weight: 500;
+    margin-left: 40px;
+    transition: ease all 0.5s;
+}
+
+.navbar .btnLogin-popup:hover{
+    background-color: rgb(125, 147, 101);
+    color: black;
+}
+
+.wrapper{
+    position: relative;
+    width: 400px;
+    height: 440px;
+    background: transparent;
+    border: 2px solid rgba(225,225,225, .5);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 30px rgba(0,0,0, .5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    transform: scale(0);
+    transition: transform .5s ease, height .2s ease;
+}
+
+.wrapper.active-popup{
+    transform: scale(1);
+}
+
+.wrapper.active{
+    height: 520px;
+}
+
+.wrapper .form-box{
+    width:100%;
+    padding: 40px;
+}
+
+.wrapper .form-box.login{
+    transition: transform .18s ease;
+    transform: translateX(0);
+}
+
+.wrapper.active .form-box.login{
+    transition: none;
+    transform: translateX(-400px);
+}
+
+.wrapper .form-box.register{
+    position: absolute;
+    transition: none;
+    transform: translateX(400px);
+}
+
+.wrapper.active .form-box.register{
+    transition: transform .18s ease;
+    transform: translateX(0);
+}
+
+.wrapper .icon-close{
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 45px;
+    height: 45px;
+    background: rgb(37, 45, 27);
+    font-size: 2em;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom-left-radius: 20px;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.form-box h2{
+    font-size: 2em;
+    color:rgb(37, 45, 27);
+    text-align: center;
+}
+
+.input-box{
+    position: relative;
+    width: 100%;
+    height: 50px;
+    border-bottom: 2px solid rgb(255, 255, 255);
+    margin: 30px 0;
+}
+
+.input-box label{
+    position: absolute;
+    top: 50%;
+    left: 5px;
+    transform: translateY(-50%);
+    font-size: 1em;
+    color: rgb(255, 255, 255);
+    font-weight: 500;
+    pointer-events:none;
+    transition: .5s ease;
+}
+
+.input-box input:focus~label, .input-box input:valid~label{
+    top: -5px;
+}
+
+.input-box input{
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 1em;
+    color: rgb(255, 255, 255);
+    font-weight: 600;
+    padding: 0 35px 0 5px;
+}
+
+.input-box .icon{
+    position: absolute;
+    right: 8px;
+    font-size: 1.2em;
+    color: rgb(255, 255, 255);
+    line-height: 57px;
+}
+
+.remember-forgot{
+    font-size: .9em;
+    color: rgb(255, 255, 255);
+    font-weight: 500;
+    margin: -15px 0 15px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.remember-forgot label input{
+    accent-color: #5B9F74;
+    margin-right: 3px;
+}
+
+.remember-forgot  {
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+}
+
+.remember-forgot a:hover{
+    text-decoration: underline;
+}
+
+.btn{
+    width: 100%;
+    height: 45px;
+    background: #5B9F74;
+    border: none;
+    outline: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1em;
+    color: white;
+    font-weight: 500;
+}
+
+.login-register{
+    font-size: .9em;
+    color: rgb(255, 255, 255);
+    text-align: center;
+    font-weight: 500;
+    margin: 25px 0 10px;
+}
+
+.login-register p a{
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-register a:hover{
+    text-decoration: underline;
+} 
+/* About Page */
+header.about{
+    position: fixed;
+    background: #E3EEAB;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 99;
+}
+body.about{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    background: url('https://wallpaperaccess.com/full/3046500.jpg');
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+}
+.about-box{
+    position: relative;
+    width: 700px;
+    height: 500px;   
+    margin-top: 70px;
+    background: transparent;
+    border: 2px solid rgba(225,225,225, .5);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 30px rgba(0,0,0, .5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: translateY(50px);
+}
+.about-box h2{
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    text-align: center;
+    color: white;
+    font-size: 2.3rem;
+}
+.about-box p.paragraph{
+    position: relative;
+    text-align: center;
+    color: #0c130a;
+    font-size: 1.2em;
+    padding: 5%;
+}
+.about-box p.contact-us{
+    
+    position: absolute;
+    color: white;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    text-align: center;
+    font-size: 0.9em;
+}
+.sections{
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    width: 100%;
+    margin: 50px 0;
+    padding: 20px;
+    gap: 20px;
+}
+
+.avneet{
+    width: 300px;
+    height: 350px;
+    margin-bottom: 50px;
+    background: rgba(68, 74, 38, 0.5);
+    border: 2px solid white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px black;
+    transform: translateY(100px);
+}
+
+.avneet h2{
+    text-align: center;
+    margin-top: 10px;
+    color: #ffffff;
+}
+
+.avneet p{
+    position: absolute;
+    color: rgb(225, 237, 166);
+    top: 20%;
+    left: 25%;
+    transform: translateX(-15%);
+    margin: 0;
+    text-align: center;
+    font-size: 0.95em; 
+}
+
+.yashvi{
+    width: 300px;
+    height: 350px;
+    margin-bottom: 50px;
+    background: rgba(68, 74, 38, 0.5);
+    border: 2px solid white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px black;
+    transform: translateY(100px);
+}
+
+.yashvi h2{
+    text-align: center;
+    margin-top: 10px;
+    color: #ffffff;
+}
+
+.yashvi p{
+    position: absolute;
+    color: rgb(225, 237, 166);
+    top: 20%;
+    left: 25%;
+    transform: translateX(-15%);
+    margin: 0;
+    text-align: center;
+    font-size: 0.95em; 
+}
+
+.olivia{
+    width: 300px;
+    height: 350px;
+    margin-bottom: 50px;
+    background: rgba(68, 74, 38, 0.5);
+    border: 2px solid white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px black;
+    transform: translateY(100px);
+}
+
+.olivia h2{
+    text-align: center;
+    margin-top: 10px;
+    color: #ffffff;
+}
+
+.olivia p{
+    position: absolute;
+    color: rgb(225, 237, 166);
+    top: 20%;
+    left: 25%;
+    transform: translateX(-15%);
+    margin: 0;
+    text-align: center;
+    font-size: 0.95em; 
+}
+
+/* Tutorial Page */
+body.tutorial{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: url('https://static.vecteezy.com/system/resources/previews/008/277/937/non_2x/mountain-landscape-and-pine-forest-nature-image-free-vector.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+header.tutorial{
+    position: fixed;
+    background: #C0DC88;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 99;
+}
+
+.boxes{
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    width: 100%;
+    margin: 50px 0;
+    padding: 20px;
+    gap: 20px; 
+}
+
+.tutorial1{
+    width: 700px;
+    height: 400px;
+    background: rgba(227,238,171, 0.5);;
+    border: 2px solid white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px black;
+    transform: translateY(50px);
+}
+
+.tutorial1 h2{
+    text-align: center;
+    color: #243010;
+}
+
+.tutorial2{
+    width: 700px;
+    height: 400px;
+    background: rgba(227,238,171, 0.5);;
+    border: 2px solid white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px black;
+    transform: translateY(50px);
+}
+
+.tutorial2 h2{
+    text-align: center;
+    color: #243010;
+}
+.tutorial video{
+    width: 600px;
+    height: 350px;
+    padding-left: 15%;
+}
+
+/* task/calender page */
+
+header.tasks{
+    position: fixed;
+    background: #91AF44;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 99;
+}
+
+.tasks-bg {
+    margin-top: 90px;
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #243010, #87A330 );
+    padding: 50px;
+}
+
+
+.heading-text{
+    justify-content: space-between;
+    align-items: center;
+    
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 30px;
+    font-size: 30px;
+    color: #fff;
+    text-shadow: 0 0 3px #0008ff, 0 0 5px #000000;
+    text-align: center;
+    transition: ease all 0.5s;
+}
+
+.calBtn {
+    
+    /* border-radius: 100px; */
+    padding: 10px;
+    padding-left: 20px;
+    padding-right: 20px;
+    /* background-color: #325327; */
+    font-size: 3rem;
+    cursor: pointer;
+}
+
+.todo-app{
+    width: 100%;
+    max-width: 500px;
+    min-height: 700px;
+    background: #CAD593;
+    margin: 10px 5px 20px;
+    padding: 40px 10px 70px;
+    border-radius: 15px;
+}
+
+.todo-app img {
+    width: 30px;
+    margin-left: 10px;
+
+}
+
+.todayDate {
+    .date-display {
+        border-radius: 30px;
+        font-weight: bold;
+        font-size: 1.5rem;
+    }
+    .day-of-week {
+        background-color: #68adbe;
+        box-shadow: 2px 2px 10px #325327;
+    }
+}
+
+.row{
+    margin-top: 50px;
+    width: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #edeef0;
+    border-radius: 30px;
+    padding-left: 20px;
+    margin-bottom: 25px;
+}
+input{
+    /* flex: 1; */
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 10px;
+    font-weight: 14px;
+}
+
+button{
+    border: none;
+    outline: none;
+    padding: 16px 50px;
+    background: #A1C349;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 40px;
+}
+
+.day-of-week {
+    text-align: center;
+    background-color: #A1C349;
+    padding: 5px;
+    border-radius: 50px;
+    color: #2A3C24;
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    transition: ease all 0.3s;
+}
+.day-of-week:hover{
+    background-color: #91af44;
+}
+
+#list-container li {
+    margin-bottom: 20px;
+    background-color: #91bc91;
+}
+
+ul li {
+    list-style: none;
+    font-size: 17px;
+    padding: 12px 25px 12px 12px;
+    user-select: none;
+    cursor: pointer;
+    position: relative;
+}
+ul li ::before{
+    content: '';
+    position: absolute;
+    height: 28px;
+    width: 28px;
+    border-radius: 50%;
+    /* this part needs to altered still, or maybe remove */
+    background-image: url('https://static-00.iconduck.com/assets.00/radio-button-unchecked-icon-512x512-ikx9yel3.png  x');
+    background-size: cover;
+    background-position: center;
+    top: 12px;
+    left: 8px;
+
+}
+
+ul li.checked{
+    color: #555;
+    text-decoration: line-through;
+}
+
+ul li.checked::before{
+    background-image: url('https://static-00.iconduck.com/assets.00/checkbox-icon-256x256-lu3j3asn.png');
+
+}
+
+ul li span{
+    position: absolute;
+    right: 0;
+    top: 5px;
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+    color: #555;
+    line-height: 40px;
+    text-align: center;
+    border-radius: 50px;
+}
+ul li span:hover {
+    background: #edeef0;
+}
+
+.weekly-display {
+    display: flex;
+    flex-direction: row;
+    grid-template-columns: auto auto auto auto auto auto auto;
+    grid-template-rows: auto;
+    align-items: center;
+}
+
+    .calendar {
+    flex-direction: row;
+    background-color: #111111;
+    border-radius: 10px;
+    box-shadow: 0 0 30px #222222;
+    overflow: hidden;
+    width: 90vw;
+    color: white;
+    padding: 20px;
+    }
+
+    .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    }
+
+    .day{
+        
+      color: #0008ff;  
+    }
+
+    .date-display {
+        color: #325327;
+        font-weight: bold;
+        font-size: 1.5rem;
+    }
+
+#spinner {
+    z-index: 999;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 205;
+    width: 120px;
+    height: 120px;
+    margin: -76px 0 0 -76px;
+    border: 16px solid #91AF44;
+    border-radius: 50%;
+    border-top: 16px solid #325327;
+    -webkit-animation: spin 2s linear infinite;
+    animation: spin 2s linear infinite;
+    color: #C0DC88;
+    text-align: center;
+    }
+
+@-webkit-keyframes spin {
+    0% { -webkit-transform: rotate(0deg); }
+    100% { -webkit-transform: rotate(360deg); }
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+      
+#loader-screen {
+    position: fixed; /* Sit on top of the page content */
+    width: 100%; /* Full width (cover the whole page) */
+    height: 100%; /* Full height (cover the whole page) */
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 200; /* Specify a stack order in case you're using a different order for other elements */
+    cursor: pointer; /* Add a pointer on hover */
+    background-color: rgba(0, 0, 0, 0.75);
+}
+
+.noDisplay {
+    display: none;
+}
+
+.showDisplay {
+    display: block;
+}
+
+.add-task-overlay {
+    display: flex;
+    display: none;
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0,0,0,0.65);
+    z-index: 150;
+    cursor: pointer;
+    justify-content: center;
+    align-items: center;
+}
+
+.modify-task-display {
+    top: 50%;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #99a686, hsl(66, 58%, 91%) );
+    background-color: #edf1d9;
+    height: 650px;
+    width: 450px;
+}
+
+.modify-task-display h1 {
+    color: #fff;
+    text-shadow: 0 0 3px #325327, 0 0 5px #000000;
+    padding: 15px;
+    background-color: #95ab54;
+    margin-top: 30px;
+    text-align: center;
+    font-size: 3rem;
+}
+
+.modify-task-display h2 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+    margin-left: 20px;
+    color: #2A3C24;
+}
+
+.modify-task-display input {
+    height: 40px;
+    border-radius: 20px;
+    width: 300px;
+    box-shadow: 0 0 1px #bdcd28, 0 0 2px #325327;
+    background-color: #dee0d3;
+    margin-bottom: 20px;
+    margin-left: 20px;
+}
+
+.modify-task-display select {
+    height: 40px;
+    text-align: center;
+    color: #325327;
+    font-weight: bold;
+    box-shadow: 0 0 1px #bdcd28, 0 0 2px #325327;
+    border: none;
+    border-radius: 20px;
+    width: 100px;
+    background-color: #E3EEAB;
+    margin-bottom: 20px;
+    margin-left: 20px;
+}
+
+.add-task-btn {
+    font-size: 1.7rem;
+    font-weight: bold;
+    border-radius: 10px;
+    width: 175px;
+    height: 60px;
+    margin-top: 20px;
+    margin-left: 137px;
+    background: linear-gradient(135deg, #313f19, hsl(90, 38%, 34%) );
+}
+
+.add-task-btn:hover {
+    background: linear-gradient(135deg, #222e0e, hsl(91, 48%, 22%) );
+}
+
+.dds-display {    
+    text-align: center;
+}
+
+/* GardenLog Homepage */
+.home-content {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 120px 20px 40px;
+}
+
+.welcome-box {
+    max-width: 750px;
+    padding: 50px;
+    text-align: center;
+    background: rgba(227, 238, 171, 0.85);
+    border: 2px solid white;
+    border-radius: 20px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.4);
+}
+
+.welcome-box h1 {
+    color: #243010;
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.welcome-box p {
+    color: #334025;
+    font-size: 1.2rem;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.home-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.home-btn {
+    display: inline-block;
+    padding: 14px 25px;
+    background: #325327;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.home-btn:hover {
+    background: #243010;
+    transform: translateY(-3px);
+}
+
+.secondary-btn {
+    background: #325327;
+    color: #ffffff;
+}
+
+.secondary-btn:hover {
+    background: #243010;
+}

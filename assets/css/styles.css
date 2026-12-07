@@ -11,9 +11,10 @@ body.index{
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    background: url('https://wallpapercave.com/wp/wp7528738.jpg');
-    /* background-size: cover;
-    background-position: center; */
+    background-image: url('https://static.vecteezy.com/system/resources/previews/023/005/558/non_2x/beautiful-fantasy-forest-landscape-with-river-and-trees-3d-render-ai-generated-free-photo.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 header.index{
@@ -90,7 +91,7 @@ header.index{
     color: black;
 }
 
-/* .wrapper{
+.wrapper{
     position: relative;
     width: 400px;
     height: 440px;
@@ -260,7 +261,7 @@ header.index{
 
 .login-register a:hover{
     text-decoration: underline;
-} */
+} 
 /* About Page */
 header.about{
     position: fixed;
@@ -838,4 +839,69 @@ ul li span:hover {
 
 .dds-display {    
     text-align: center;
+}
+
+/* GardenLog Homepage */
+.home-content {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 120px 20px 40px;
+}
+
+.welcome-box {
+    max-width: 750px;
+    padding: 50px;
+    text-align: center;
+    background: rgba(227, 238, 171, 0.85);
+    border: 2px solid white;
+    border-radius: 20px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.4);
+}
+
+.welcome-box h1 {
+    color: #243010;
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.welcome-box p {
+    color: #334025;
+    font-size: 1.2rem;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.home-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.home-btn {
+    display: inline-block;
+    padding: 14px 25px;
+    background: #325327;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.home-btn:hover {
+    background: #243010;
+    transform: translateY(-3px);
+}
+
+.secondary-btn {
+    background: #325327;
+    color: #ffffff;
+}
+
+.secondary-btn:hover {
+    background: #243010;
 }
